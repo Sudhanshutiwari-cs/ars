@@ -18,6 +18,12 @@ const nextConfig = {
       { source: '/ventures/ars-motocorp/', destination: '/ars-motocorp' },
       { source: '/ventures/ars-commercial-mobility', destination: '/commercial-mobility' },
       { source: '/ventures/ars-commercial-mobility/', destination: '/commercial-mobility' },
+      { source: '/dealers', destination: '/dealer-locator' },
+      { source: '/dealers/', destination: '/dealer-locator' },
+      { source: '/dealerships', destination: '/dealer-locator' },
+      { source: '/dealerships/', destination: '/dealer-locator' },
+      { source: '/locate-dealer', destination: '/dealer-locator' },
+      { source: '/locate-dealer/', destination: '/dealer-locator' },
     ]
   },
 }

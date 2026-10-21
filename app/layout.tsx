@@ -1,20 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Poppins, Figtree } from 'next/font/google'
 import { WhatsAppButton } from '@/components/ars/whatsapp-button'
 import './globals.css'
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
-})
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-figtree',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://arsimperiallandmark.com'),
@@ -155,9 +142,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`light ${poppins.variable} ${figtree.variable} bg-white`}>
+    <html lang="en" className="light bg-white">
       <head>
         <meta name="google-site-verification" content="Si-vc-ss8g3sYtICTdBsueN-U8yhw_cFOa4w4tNojNo" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        />
         <link
           rel="icon"
           href="https://res.cloudinary.com/df01whs60/image/upload/v1791686790/Intense_Monochrome_Wolf_Emblem_lxin4e.png"

@@ -5,8 +5,8 @@ import { SocialLinks } from './social-links'
 
 const ctas = [
   { icon: UserRoundCog, title: 'Enquire Now', text: 'Get quick assistance from our team.', href: '/contact#contact' },
-  { icon: Steering, title: 'Book A Test Drive', text: 'Experience the difference yourself.', href: '/contact#contact' },
-  { icon: Store, title: 'Find A Store Near You', text: 'Visit our showrooms across India.', href: '/contact' },
+  { icon: Steering, title: 'Book A Test Drive', text: 'Experience the difference yourself.', href: '/dealer-locator' },
+  { icon: Store, title: 'Find A Store Near You', text: 'Visit our showrooms across India.', href: '/dealer-locator' },
 ]
 
 type FooterLink = { label: string; href?: string }
@@ -18,6 +18,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: 'Home', href: '/' },
       { label: 'About Us', href: '/about' },
       { label: 'Ventures', href: '/#business' },
+      { label: 'Dealer Locator', href: '/dealer-locator' },
       { label: 'Gallery', href: '/gallery' },
       { label: 'Careers', href: '/careers' },
       { label: 'Blogs', href: '/blog' },
@@ -46,7 +47,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'Get in Touch', href: '/contact#contact' },
       { label: 'Careers', href: '/careers' },
-      { label: 'Locate Us', href: '/contact' },
+      { label: 'Locate Dealerships', href: '/dealer-locator' },
     ],
   },
 ]
