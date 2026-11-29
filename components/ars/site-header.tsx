@@ -11,6 +11,7 @@ const navLinks = [
   { label: 'Home', href: '/', route: '/' },
   { label: 'About Us', href: '/about', route: '/about' },
   { label: 'Ventures', href: '/#business', route: '/commercial-mobility', dropdown: true },
+  { label: 'Dealer Locator', href: '/dealer-locator', route: '/dealer-locator' },
   { label: 'Gallery', href: '/gallery', route: '/gallery' },
   { label: 'Careers', href: '/careers', route: '/careers' },
   { label: 'Blogs', href: '/blog', route: '/blog' },

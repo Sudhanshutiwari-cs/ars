@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import { MapPin } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, MapPin } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Eyebrow } from './eyebrow'
 
@@ -60,6 +61,16 @@ export function Presence() {
               <SolidPin className="h-5 w-5 shrink-0" />
               Delhi, Haryana, Chandigarh
             </p>
+          </div>
+
+          <div className="mt-8">
+            <Link
+              href="/dealer-locator"
+              className="inline-flex items-center gap-2.5 rounded-full bg-navy px-6 py-2.5 text-[12px] font-semibold text-white shadow-sm transition-all hover:bg-[#0b244d] hover:shadow-md"
+            >
+              <span>Locate Nearest Dealership</span>
+              <ArrowRight className="h-4 w-4 text-brand-green" />
+            </Link>
           </div>
         </div>
 
