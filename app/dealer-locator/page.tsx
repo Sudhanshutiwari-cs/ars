@@ -8,31 +8,27 @@ import { SiteFooter } from '@/components/ars/site-footer'
 import { dealerships } from '@/lib/dealers-data'
 
 export const metadata: Metadata = {
-  title: 'Dealer Locator | ARS Imperial Landmark Dealerships & Showrooms in India',
+  title: 'Dealer Locator | ARS Authorized Dealerships in Noida & Ghaziabad',
   description:
-    'Find your nearest ARS Imperial Landmark authorized dealership and service centre across Noida, Ghaziabad, Patna, Ranchi, Siliguri, Bhubaneswar and more. Browse 24+ locations, 68+ outlets, get directions, and book test drives.',
+    'Locate official ARS MotoCorp & ARS Imperial Landmark dealerships. Visit KOMAKI Noida (Pillar 99, Bhangel) & ALTIGREEN Ghaziabad (Duhai, Muradnagar) for sales, authorized service, genuine spares & fast charging.',
   keywords: [
     'ARS Imperial Landmark dealer locator',
-    'ARS dealerships near me',
-    'ARS automotive showrooms',
-    'Toyota dealership Noida',
+    'ARS MotoCorp dealership',
     'Komaki EV showroom Noida',
-    'Mahindra dealership Ranchi',
-    'Kia showroom Ghaziabad',
-    'TVS dealership Patna',
-    'Hero MotoCorp dealership Siliguri',
-    'Tata Motors dealership Patna',
-    'car dealerships in Bihar',
-    'bike dealerships in Jharkhand',
-    'commercial vehicle dealers North India',
+    'Komaki Noida Pillar 99 Bhangel',
+    'Altigreen Ghaziabad Muradnagar',
+    'Altigreen Duhai Ghaziabad',
+    'electric two wheeler dealer Noida',
+    'electric commercial vehicle dealer Ghaziabad',
+    'ARS dealerships near me',
   ],
   alternates: {
     canonical: 'https://arsimperiallandmark.com/dealer-locator/',
   },
   openGraph: {
-    title: 'Dealer Locator | ARS Imperial Landmark Dealerships in India',
+    title: 'Dealer Locator | ARS Authorized Dealerships in Noida & Ghaziabad',
     description:
-      'Locate 24+ authorized dealerships and 68+ customer touchpoints across North and East India. Interactive map, working hours, phone numbers, and instant appointment booking.',
+      'Locate official ARS MotoCorp & ARS Imperial Landmark dealerships. Interactive map, direct Google Maps directions, timings, and visit bookings for KOMAKI Noida and ALTIGREEN Ghaziabad.',
     url: 'https://arsimperiallandmark.com/dealer-locator/',
     siteName: 'ARS Imperial Landmark',
     images: [
@@ -48,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dealer Locator | ARS Imperial Landmark Dealerships in India',
+    title: 'Dealer Locator | ARS Authorized Dealerships in Noida & Ghaziabad',
     description:
-      'Find authorized ARS car, bike, and commercial vehicle dealerships across India. Get directions and book visits.',
+      'Find authorized ARS MotoCorp Komaki EV and Altigreen commercial vehicle dealerships in Noida and Ghaziabad. Get directions and book visits.',
     images: ['https://res.cloudinary.com/df01whs60/image/upload/v1791715640/Toyota_5_ufsd9g.jpg'],
   },
 }
@@ -64,21 +60,21 @@ export default function DealerLocatorPage() {
     telephone: '+916202122112',
     email: 'info@arsimperial.com',
     description:
-      'Automotive dealership group with 24+ authorized dealerships representing Toyota, Mahindra, Tata Motors, TVS, Hero, Bajaj, Kia, Jeep, Honda, and Komaki across North & East India.',
+      'Authorized ARS MotoCorp & ARS Imperial Landmark automotive dealerships in Noida and Ghaziabad representing Komaki EV and Altigreen electric vehicles.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Pillar Number 99, Dadri Main Rd, Bhangel, Salarpur',
       addressLocality: 'Noida',
       addressRegion: 'Uttar Pradesh',
-      postalCode: '201301',
+      postalCode: '201304',
       addressCountry: 'IN',
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 28.5355,
-      longitude: 77.391,
+      latitude: 28.5386,
+      longitude: 77.3872,
     },
-    department: dealerships.slice(0, 10).map((d) => ({
+    department: dealerships.map((d) => ({
       '@type': 'AutoDealer',
       name: d.name,
       telephone: d.phone,

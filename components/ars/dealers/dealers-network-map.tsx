@@ -1,54 +1,39 @@
-import { ArrowRight, Building2, CheckCircle2, MapPin, Sparkles } from 'lucide-react'
+import { ArrowRight, Building2, CheckCircle2, ExternalLink, MapPin, Sparkles } from 'lucide-react'
 import { Eyebrow } from '@/components/ars/eyebrow'
 
-const regions = [
+const hubs = [
   {
-    name: 'Uttar Pradesh (Noida & Ghaziabad)',
-    count: '8+ Dealerships',
-    outlets: '22+ Outlets',
-    cities: 'Noida, Greater Noida, Ghaziabad',
-    brands: ['Toyota', 'Mahindra', 'Kia', 'Jeep', 'TVS', 'Hero MotoCorp', 'Bajaj Auto', 'Komaki EV', 'Altigreen EV', 'Tata Commercial'],
-    description: 'Corporate headquarters and flagship auto corridors spanning Noida Sector 63, Sector 80, Dadri Main Rd Bhangel, and Ghaziabad GT Road.',
+    name: 'KOMAKI Noida (ARS MotoCorp)',
+    badge: 'Authorized EV 2W Showroom',
+    city: 'Noida (Bhangel Corridor)',
+    address: 'Pillar number 99, Dadri Main Rd, Bhangel, Salarpur, Noida – 201304',
+    brands: ['Komaki EV'],
+    services: ['New Vehicle Sales', 'Express EV Service', 'Genuine Parts & Batteries', 'Fast Charging'],
+    description: 'Flagship electric two-wheeler experience centre and authorized service workshop serving Noida, Greater Noida, and East Delhi.',
+    phone: '+91 6202122112',
+    mapsUrl: 'https://maps.app.goo.gl/Y12iqpbpFYj7fRT8A?g_st=aw',
   },
   {
-    name: 'Bihar (Patna, Gaya, Muzaffarpur)',
-    count: '6+ Dealerships',
-    outlets: '16+ Outlets',
-    cities: 'Patna, Muzaffarpur, Gaya',
-    brands: ['Toyota', 'Tata Motors', 'TVS', 'Hero MotoCorp', 'Mahindra', 'Tata Commercial'],
-    description: 'Extensive footprint across Central and North Bihar including Bailey Road, Exhibition Road, Kankarbagh, and Didarganj Highway.',
+    name: 'ALTIGREEN Ghaziabad (ARS MOTOCORP)',
+    badge: 'Authorized Commercial 3S Hub',
+    city: 'Ghaziabad (Muradnagar Corridor)',
+    address: 'H.No. 316, Near Pehlwan Dhaba, Duhai, Muradnagar, Ghaziabad – 201002',
+    brands: ['Altigreen'],
+    services: ['Altigreen neEV Cargo Fleet', 'Authorized 3S Service Bay', 'Genuine Spares', 'Spot Green Finance'],
+    description: 'Full 3S electric commercial mobility hub along the Delhi-Meerut Expressway corridor catering to last-mile logistics fleets and passenger carriers.',
+    phone: '+91 9625742112',
+    mapsUrl: 'https://share.google/gIkKfaG9Tef2UQCg1',
   },
   {
-    name: 'Jharkhand (Ranchi, Jamshedpur, Dhanbad, Bokaro)',
-    count: '6+ Dealerships',
-    outlets: '15+ Outlets',
-    cities: 'Ranchi, Jamshedpur, Dhanbad, Bokaro',
-    brands: ['Mahindra', 'Hyundai', 'TVS', 'Jeep', 'Ashok Leyland', 'Bajaj Auto'],
-    description: 'Full sales and heavy industrial service presence catering to passenger SUVs, commuter bikes, and mining logistics trucks.',
-  },
-  {
-    name: 'West Bengal (Siliguri Corridor)',
-    count: '4+ Dealerships',
-    outlets: '10+ Outlets',
-    cities: 'Siliguri, North Bengal Corridor',
-    brands: ['Toyota', 'Honda', 'Hero MotoCorp', 'Ashok Leyland'],
-    description: 'Gateway to North Bengal, Sikkim, and North-East trade routes with Sevoke Road 4x4 hubs and NH-31 Matigara fleet depots.',
-  },
-  {
-    name: 'Odisha (Bhubaneswar & Cuttack)',
-    count: '3+ Dealerships',
-    outlets: '8+ Outlets',
-    cities: 'Bhubaneswar, Cuttack',
-    brands: ['Kia', 'Honda', 'Tata Commercial'],
-    description: 'High-tech retail presence in Patia Infocity, Rasulgarh auto strip, and Jagatpur industrial commercial hub.',
-  },
-  {
-    name: 'Upcoming Expansions (Delhi, Haryana, Chandigarh)',
-    count: '3 Megastores',
-    outlets: 'Coming Soon',
-    cities: 'South Delhi, Gurugram, Chandigarh',
-    brands: ['Toyota', 'Kia', 'Jeep', 'TVS', 'Komaki EV'],
-    description: 'State-of-the-art multi-brand EV megastores and luxury automotive experience pavilions entering key North India markets.',
+    name: 'Upcoming NCR Expansion Hubs',
+    badge: 'Expansion Corridor',
+    city: 'Delhi NCR & Western UP',
+    address: 'Strategic highway corridors and urban retail hubs across North India',
+    brands: ['Komaki EV', 'Altigreen', 'Multi-Brand EV'],
+    services: ['Fast Charging Corridors', 'B2B Fleet Hubs', 'EV Service Points'],
+    description: 'Expanding our green mobility footprint with upcoming multi-brand electric vehicle customer touchpoints and charging infrastructure.',
+    phone: '+91 6202122112',
+    mapsUrl: 'https://maps.app.goo.gl/Y12iqpbpFYj7fRT8A?g_st=aw',
     isUpcoming: true,
   },
 ]
@@ -58,22 +43,22 @@ export function DealersNetworkMap() {
     <section className="bg-white py-14 font-alt md:py-20">
       <div className="mx-auto max-w-[1280px] px-6 md:px-12">
         <div className="text-center">
-          <Eyebrow className="justify-center">Network Scale & Regional Strength</Eyebrow>
+          <Eyebrow className="justify-center">Authorized Facilities</Eyebrow>
           <h2 className="mt-3 text-3xl font-bold text-navy md:text-4xl">
-            ARS Dealership Presence Across India
+            ARS Dealership Locations
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600">
-            From urban luxury showrooms in the National Capital Region to vital highway service hubs
-            across Bihar, Jharkhand, and Bengal, ARS Imperial Landmark is committed to keeping India moving.
+            Visit our authorized EV and commercial dealerships equipped with modern showrooms,
+            trained service technicians, genuine spare parts, and fast charging support.
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {regions.map((region) => (
+          {hubs.map((hub) => (
             <div
-              key={region.name}
+              key={hub.name}
               className={`flex flex-col justify-between rounded-2xl border p-6 transition-all duration-300 hover:shadow-lg ${
-                region.isUpcoming
+                hub.isUpcoming
                   ? 'border-amber-200 bg-gradient-to-br from-amber-50/50 to-white'
                   : 'border-neutral-200/90 bg-neutral-50/40 hover:border-neutral-300 hover:bg-white'
               }`}
@@ -81,54 +66,73 @@ export function DealersNetworkMap() {
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <MapPin className={`h-4 w-4 ${region.isUpcoming ? 'text-amber-500' : 'text-pin'}`} />
-                    <span className="text-xs font-semibold text-neutral-500">{region.cities}</span>
+                    <MapPin className={`h-4 w-4 ${hub.isUpcoming ? 'text-amber-500' : 'text-pin'}`} />
+                    <span className="text-xs font-semibold text-neutral-500">{hub.city}</span>
                   </div>
 
-                  {region.isUpcoming ? (
+                  {hub.isUpcoming ? (
                     <span className="flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
                       <Sparkles className="h-3 w-3" />
                       Upcoming
                     </span>
                   ) : (
                     <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                      {region.count}
+                      {hub.badge}
                     </span>
                   )}
                 </div>
 
                 <h3 className="mt-3 text-lg font-bold text-navy">
-                  {region.name}
+                  {hub.name}
                 </h3>
 
-                <p className="mt-2 text-xs leading-relaxed text-neutral-600">
-                  {region.description}
+                <p className="mt-1.5 text-xs text-neutral-500">
+                  {hub.address}
+                </p>
+
+                <p className="mt-3 text-xs leading-relaxed text-neutral-600">
+                  {hub.description}
                 </p>
 
                 <div className="mt-4 border-t border-neutral-200/60 pt-3">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                    Brands Available:
+                    Brands & Key Offerings:
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {region.brands.map((brand) => (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {hub.brands.map((brand) => (
                       <span
                         key={brand}
-                        className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-navy shadow-2xs border border-neutral-200"
+                        className="rounded-md border border-neutral-200 bg-white px-2 py-0.5 text-[10px] font-bold text-navy shadow-2xs"
                       >
                         {brand}
                       </span>
                     ))}
                   </div>
+
+                  <ul className="mt-3 space-y-1">
+                    {hub.services.slice(0, 3).map((s) => (
+                      <li key={s} className="flex items-center gap-1.5 text-[11px] text-neutral-600">
+                        <CheckCircle2 className="h-3 w-3 text-brand-green" />
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-neutral-200/60 pt-3">
+              <div className="mt-6 flex items-center justify-between border-t border-neutral-200/60 pt-3 text-xs font-bold text-[#0b3a8c]">
                 <a
-                  href="#dealers-list"
-                  className="flex items-center justify-between text-xs font-bold text-[#0b3a8c] hover:underline"
+                  href={hub.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:underline"
                 >
-                  <span>Locate Dealerships in {region.name.split(' ')[0]}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>Open Google Maps</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+
+                <a href="#dealers-list" className="hover:underline">
+                  View in Locator →
                 </a>
               </div>
             </div>

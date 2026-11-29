@@ -7,7 +7,6 @@ import {
   Car,
   Compass,
   Filter,
-  Layers,
   MapPin,
   Navigation,
   RotateCcw,
@@ -15,7 +14,6 @@ import {
   Sparkles,
   Truck,
   X,
-  Zap,
 } from 'lucide-react'
 import {
   BRAND_OPTIONS,
@@ -36,7 +34,7 @@ export function DealersExplorer() {
   const searchInputId = useId()
   const [searchQuery, setSearchQuery] = useState('')
   const [activeVenture, setActiveVenture] = useState<VentureType>('all')
-  const [activeRegion, setActiveRegion] = useState<string>('All Regions')
+  const [activeRegion, setActiveRegion] = useState<string>('All Locations')
   const [activeBrand, setActiveBrand] = useState<string>('All Brands')
   const [onlyUpcoming, setOnlyUpcoming] = useState(false)
 
@@ -69,14 +67,14 @@ export function DealersExplorer() {
           lng: position.coords.longitude,
         })
         setLocating(false)
-        setLocationStatus('Dealerships sorted by closest driving distance to your live location!')
+        setLocationStatus('Sorted by closest distance to you!')
       },
       (error) => {
         setLocating(false)
         if (error.code === error.PERMISSION_DENIED) {
-          setLocationStatus('Location access was denied. You can select your region manually below.')
+          setLocationStatus('Location access was denied. You can select your region manually.')
         } else {
-          setLocationStatus('Unable to determine location. Please select your region manually.')
+          setLocationStatus('Unable to determine location. Please select region manually.')
         }
       },
       { timeout: 10000, enableHighAccuracy: true },
@@ -95,7 +93,11 @@ export function DealersExplorer() {
         }
 
         // Region filter
-        if (activeRegion !== 'All Regions' && dealer.region !== activeRegion) {
+        if (
+          activeRegion !== 'All Locations' &&
+          dealer.region !== activeRegion &&
+          dealer.city !== activeRegion
+        ) {
           return false
         }
 
@@ -165,16 +167,17 @@ export function DealersExplorer() {
   const handleClearFilters = () => {
     setSearchQuery('')
     setActiveVenture('all')
-    setActiveRegion('All Regions')
+    setActiveRegion('All Locations')
     setActiveBrand('All Brands')
     setOnlyUpcoming(false)
   }
 
   const handleSelectDealer = (dealer: Dealership) => {
     setSelectedDealerId(dealer.id)
-    // If on mobile and user clicked a dealer, switch to map view and smooth scroll
+    // If on mobile and user clicked a dealer, offer to switch to map view
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
       setMobileTab('map')
+      // Smooth scroll to spotlight
       const el = document.getElementById('dealer-spotlight-section')
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' })
@@ -182,90 +185,70 @@ export function DealersExplorer() {
     }
   }
 
-  const isFiltering =
-    !!searchQuery ||
-    activeVenture !== 'all' ||
-    activeRegion !== 'All Regions' ||
-    activeBrand !== 'All Brands' ||
-    onlyUpcoming
-
   return (
     <>
-      {/* Hero Section with synced search and GPS trigger */}
-      <DealersHero
-        onLocateNearest={handleLocateNearest}
-        locating={locating}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-      />
+      {/* Hero Section */}
+      <DealersHero onLocateNearest={handleLocateNearest} locating={locating} />
 
-      {/* Main Explorer Section with Modern Studio Porcelain Canvas */}
+      {/* Main Explorer Section */}
       <section
         id="dealers-list"
-        className="relative bg-gradient-to-b from-[#f4f7fb] via-[#f7f9fd] to-[#eef2f9] py-10 font-alt text-slate-800 md:py-14"
+        className="relative bg-[#f8f9fc] py-10 font-alt text-navy md:py-14"
       >
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-12">
-          {/* Geolocation feedback pill */}
+          {/* Geolocation feedback message */}
           {locationStatus && (
-            <div className="mb-6 flex items-center justify-between rounded-2xl border border-emerald-300 bg-emerald-50/90 px-4 py-3 text-xs font-semibold text-emerald-950 shadow-sm backdrop-blur-md">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
-                  <Navigation className="h-3.5 w-3.5 fill-white" />
-                </span>
+            <div className="mb-6 flex items-center justify-between rounded-xl border border-brand-green/40 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900 shadow-xs">
+              <div className="flex items-center gap-2">
+                <Navigation className="h-4 w-4 shrink-0 text-emerald-600" />
                 <span>{locationStatus}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setLocationStatus(null)}
-                aria-label="Dismiss alert"
-                className="rounded-full p-1 text-emerald-700 transition-colors hover:bg-emerald-200/60 hover:text-emerald-950"
+                className="text-emerald-700 hover:text-emerald-900"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
           )}
 
-          {/* Interactive Search & Filter Controls Header - Modern Floating Cockpit */}
-          <div className="rounded-3xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_12px_40px_-15px_rgba(11,26,54,0.08)] backdrop-blur-xl sm:p-7">
+          {/* Interactive Search & Filter Controls Header */}
+          <div className="rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-sm sm:p-6">
             {/* Search Input Bar */}
             <div className="relative">
               <label htmlFor={searchInputId} className="sr-only">
-                Search dealerships by city, brand, or address
+                Search dealerships by city, brand, or location
               </label>
-              <Search className="pointer-events-none absolute left-4.5 top-3.5 h-5 w-5 text-blue-600/70" />
+              <Search className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-neutral-400" />
               <input
                 id={searchInputId}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by city (e.g. Noida, Ghaziabad, Patna, Ranchi, Siliguri), brand (Toyota, TVS, Mahindra), or keyword..."
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3.5 pl-12 pr-11 text-sm text-[#081428] font-medium outline-none transition-all placeholder:text-slate-400 focus:border-[#1a4ba8] focus:bg-white focus:ring-4 focus:ring-[#1a4ba8]/10 sm:text-base"
+                placeholder="Search by city (Noida, Ghaziabad), brand (Komaki, Altigreen), or address..."
+                className="w-full rounded-xl border border-neutral-200 bg-neutral-50/50 py-3 pl-12 pr-10 text-sm text-navy outline-none transition-colors focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/10 sm:text-base"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-3.5 top-3.5 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                  className="absolute right-3.5 top-3.5 rounded-full p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            {/* Venture Tabs - Modern Segmented Pills */}
-            <div className="mt-6 border-t border-slate-100 pt-5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <Layers className="h-3.5 w-3.5 text-[#1a4ba8]" />
-                  <span>Automotive Division:</span>
-                </div>
-                <span className="text-[11px] font-semibold text-slate-400">
-                  Filter by vehicle type
-                </span>
+            {/* Venture Tabs */}
+            <div className="mt-5 border-t border-neutral-100 pt-5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500">
+                <Filter className="h-3.5 w-3.5" />
+                <span>Filter by Automotive Venture:</span>
               </div>
 
-              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {VENTURE_OPTIONS.map((v) => {
                   const isActive = activeVenture === v.id
                   const Icon =
@@ -283,38 +266,25 @@ export function DealersExplorer() {
                       type="button"
                       onClick={() => setActiveVenture(v.id)}
                       className={cn(
-                        'group flex cursor-pointer flex-col items-start rounded-2xl border p-3.5 text-left transition-all duration-200',
+                        'flex cursor-pointer flex-col items-start rounded-xl border p-3 text-left transition-all',
                         isActive
-                          ? 'border-blue-600 bg-gradient-to-br from-[#091a38] via-[#0d2654] to-[#123675] text-white shadow-md shadow-[#091a38]/20 ring-2 ring-blue-500/30'
-                          : 'border-slate-200/80 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-slate-100/80',
+                          ? 'border-navy bg-navy text-white shadow-md ring-2 ring-navy/20'
+                          : 'border-neutral-200 bg-neutral-50/60 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100/80',
                       )}
                     >
                       <div className="flex w-full items-center justify-between">
-                        <span
-                          className={cn(
-                            'flex h-7 w-7 items-center justify-center rounded-xl transition-colors',
-                            isActive
-                              ? 'bg-blue-500/20 text-[#6db5ff]'
-                              : 'bg-white text-slate-500 shadow-2xs group-hover:text-[#1a4ba8]',
-                          )}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        {isActive ? (
-                          <span className="flex h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20" />
-                        ) : (
-                          <span className="text-[10px] font-semibold text-slate-400">
-                            Select
-                          </span>
+                        <Icon
+                          className={cn('h-4 w-4', isActive ? 'text-brand-green' : 'text-neutral-500')}
+                        />
+                        {isActive && (
+                          <span className="h-2 w-2 rounded-full bg-brand-green" />
                         )}
                       </div>
-                      <span className="mt-2.5 text-xs font-bold leading-tight sm:text-[13px]">
-                        {v.label}
-                      </span>
+                      <span className="mt-2 text-xs font-bold leading-tight">{v.label}</span>
                       <span
                         className={cn(
-                          'mt-1 text-[10px] font-medium',
-                          isActive ? 'text-blue-200' : 'text-slate-500',
+                          'mt-0.5 text-[10px]',
+                          isActive ? 'text-white/70' : 'text-neutral-500',
                         )}
                       >
                         {v.countText}
@@ -325,22 +295,22 @@ export function DealersExplorer() {
               </div>
             </div>
 
-            {/* Region / State Corridors */}
-            <div className="mt-5 border-t border-slate-100 pt-5">
+            {/* Region / State Pills */}
+            <div className="mt-5 border-t border-neutral-100 pt-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <MapPin className="h-3.5 w-3.5 text-[#e3121b]" />
-                  <span>State & Regional Hubs:</span>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500">
+                  <MapPin className="h-3.5 w-3.5 text-pin" />
+                  <span>State / Regional Corridors:</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setOnlyUpcoming(!onlyUpcoming)}
                   className={cn(
-                    'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition-all',
+                    'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors',
                     onlyUpcoming
-                      ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs ring-2 ring-amber-400/30'
-                      : 'border border-amber-300/80 bg-amber-50 text-amber-900 hover:bg-amber-100',
+                      ? 'bg-amber-500 text-white shadow-xs'
+                      : 'border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100',
                   )}
                 >
                   <Sparkles className="h-3 w-3" />
@@ -357,10 +327,10 @@ export function DealersExplorer() {
                       type="button"
                       onClick={() => setActiveRegion(region)}
                       className={cn(
-                        'cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition-all',
+                        'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
                         isSelected
-                          ? 'bg-[#0b1a36] text-white shadow-sm ring-2 ring-blue-500/20'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-slate-900',
+                          ? 'bg-navy text-white shadow-sm ring-2 ring-navy/20'
+                          : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200',
                       )}
                     >
                       {region}
@@ -371,9 +341,9 @@ export function DealersExplorer() {
             </div>
 
             {/* Brand Filter Row */}
-            <div className="mt-4 border-t border-slate-100 pt-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                <Compass className="h-3.5 w-3.5 text-[#1a4ba8]" />
+            <div className="mt-4 border-t border-neutral-100 pt-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500">
+                <Compass className="h-3.5 w-3.5 text-[#0b3a8c]" />
                 <span>Filter by Brand:</span>
               </div>
 
@@ -386,10 +356,10 @@ export function DealersExplorer() {
                       type="button"
                       onClick={() => setActiveBrand(brand)}
                       className={cn(
-                        'cursor-pointer rounded-xl px-3 py-1 text-xs font-semibold transition-all',
+                        'cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-colors',
                         isSelected
-                          ? 'bg-[#1a4ba8] text-white shadow-xs ring-2 ring-blue-500/20'
-                          : 'border border-slate-200/80 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50',
+                          ? 'bg-[#0b3a8c] text-white shadow-xs'
+                          : 'bg-neutral-50 border border-neutral-200 text-neutral-700 hover:bg-neutral-100',
                       )}
                     >
                       {brand}
@@ -400,31 +370,31 @@ export function DealersExplorer() {
             </div>
 
             {/* Active Filters Summary Bar */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5 text-xs text-slate-600">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-100 pt-3 text-xs text-neutral-600">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-                <span className="font-bold text-[#081428]">
-                  Showing {filteredDealers.length} of {dealerships.length} Dealerships
+                <span className="font-semibold text-navy">
+                  Found {filteredDealers.length} dealership
+                  {filteredDealers.length === 1 ? '' : 's'}
                 </span>
 
-                {isFiltering && (
-                  <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
-                    Active Filters Applied
-                  </span>
-                )}
-
-                {userCoords && (
-                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
-                    📍 Sorted by nearest driving distance
-                  </span>
+                {(searchQuery ||
+                  activeVenture !== 'all' ||
+                  activeRegion !== 'All Locations' ||
+                  activeBrand !== 'All Brands' ||
+                  onlyUpcoming) && (
+                  <span className="text-neutral-500">with active filters</span>
                 )}
               </div>
 
-              {isFiltering && (
+              {(searchQuery ||
+                activeVenture !== 'all' ||
+                activeRegion !== 'All Locations' ||
+                activeBrand !== 'All Brands' ||
+                onlyUpcoming) && (
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="flex cursor-pointer items-center gap-1.5 font-bold text-rose-600 transition-colors hover:text-rose-700 hover:underline"
+                  className="flex items-center gap-1 font-semibold text-red-600 hover:underline"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Reset All Filters</span>
@@ -434,15 +404,15 @@ export function DealersExplorer() {
           </div>
 
           {/* Mobile View Toggle Switcher (List vs Map) */}
-          <div className="mt-6 flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs lg:hidden">
+          <div className="mt-6 flex rounded-xl border border-neutral-200 bg-white p-1 shadow-xs lg:hidden">
             <button
               type="button"
               onClick={() => setMobileTab('list')}
               className={cn(
-                'flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-all',
+                'flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition-all',
                 mobileTab === 'list'
-                  ? 'bg-[#0b1a36] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900',
+                  ? 'bg-navy text-white shadow-sm'
+                  : 'text-neutral-600 hover:text-navy',
               )}
             >
               <Building2 className="h-4 w-4" />
@@ -452,19 +422,19 @@ export function DealersExplorer() {
               type="button"
               onClick={() => setMobileTab('map')}
               className={cn(
-                'flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-all',
+                'flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition-all',
                 mobileTab === 'map'
-                  ? 'bg-[#0b1a36] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900',
+                  ? 'bg-navy text-white shadow-sm'
+                  : 'text-neutral-600 hover:text-navy',
               )}
             >
-              <MapPin className="h-4 w-4 text-[#e3121b]" />
+              <MapPin className="h-4 w-4 text-pin" />
               <span>Interactive Map & Details</span>
             </button>
           </div>
 
           {/* Main 2-Column Split Layout */}
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Left Column: Dealership Cards List */}
             <div
               className={cn(
@@ -473,18 +443,18 @@ export function DealersExplorer() {
               )}
             >
               {filteredDealers.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                <div className="rounded-2xl border border-dashed border-neutral-300 bg-white p-12 text-center">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
                     <Search className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#081428]">No dealerships match your query</h3>
-                  <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-slate-500">
-                    We could not find any dealerships matching the selected brand, venture, or search term. Try resetting your filters to explore our full network.
+                  <h3 className="mt-4 text-lg font-bold text-navy">No dealerships found</h3>
+                  <p className="mt-1.5 text-xs text-neutral-500">
+                    We could not find any dealerships matching your current search criteria.
                   </p>
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0b1a36] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#122854]"
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0b244d]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Reset Search Filters</span>
@@ -521,32 +491,32 @@ export function DealersExplorer() {
                   onBook={(d) => setBookingDealer(d)}
                 />
 
-                {/* Regional Support Help Card - Deep Midnight Cobalt */}
-                <div className="mt-5 overflow-hidden rounded-3xl border border-blue-500/20 bg-gradient-to-br from-[#07152b] via-[#0b1f3f] to-[#0e2a56] p-6 text-white shadow-lg">
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-500/20 text-[#6db5ff] ring-1 ring-blue-400/30">
-                      <Zap className="h-5 w-5" />
+                {/* Regional Support Help Card */}
+                <div className="mt-5 rounded-2xl border border-white/40 bg-gradient-to-br from-[#0b2a5b] to-[#081733] p-5 text-white shadow-md">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-green">
+                      <Building2 className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-white">Need Personal Showroom Assistance?</h4>
-                      <p className="text-[11px] text-slate-300">
-                        Our central dealership desk coordinates test drives and home consultations.
+                      <h4 className="text-sm font-bold">Need Help Finding a Facility?</h4>
+                      <p className="text-[11px] text-white/70">
+                        Our central customer assistance desk can guide you.
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4 text-xs">
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3 text-xs">
                     <a
                       href="tel:6202122112"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-4 py-2.5 font-bold text-white shadow-md shadow-emerald-950/40 transition-all hover:from-emerald-400 hover:to-teal-500"
+                      className="inline-flex items-center gap-2 rounded-full bg-brand-green px-4 py-2 font-bold text-navy hover:bg-[#25b550]"
                     >
-                      <span>📞 Call Helpline: 6202122112</span>
+                      <span>📞 Call 6202122112</span>
                     </a>
                     <a
                       href="mailto:info@arsimperial.com"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 font-medium text-white hover:bg-white/10"
                     >
-                      <span>✉️ info@arsimperial.com</span>
+                      <span>✉️ Email Central Desk</span>
                     </a>
                   </div>
                 </div>
