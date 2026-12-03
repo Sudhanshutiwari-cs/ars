@@ -43,33 +43,33 @@ export function Logo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
     <Link
       href="/"
-      className="group flex shrink-0 items-center gap-2 sm:gap-3"
+      className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap sm:gap-3.5"
       aria-label="ARS Imperial Landmark home"
     >
       <Image
         src="https://res.cloudinary.com/df01whs60/image/upload/v1791686790/Intense_Monochrome_Wolf_Emblem_lxin4e.png"
         alt=""
-        width={56}
-        height={56}
+        width={60}
+        height={60}
         className={cn(
-          'rounded-md object-cover mix-blend-screen transition-transform duration-300 group-hover:scale-105',
+          'shrink-0 rounded-md object-cover mix-blend-screen transition-transform duration-300 group-hover:scale-105',
           size === 'lg'
-            ? 'h-13 w-13 sm:h-16 sm:w-16'
-            : 'h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12',
+            ? 'h-14 w-14 sm:h-16 sm:w-16'
+            : 'h-10 w-10 sm:h-12 sm:w-12 xl:h-[52px] xl:w-[52px]',
         )}
         priority
       />
       {size === 'md' && (
         <span
           aria-hidden="true"
-          className="hidden h-7 w-px bg-white/30 sm:block lg:h-8"
+          className="hidden h-8 w-px shrink-0 bg-white/30 sm:block xl:h-9"
         />
       )}
       <span className="flex flex-col leading-none text-white">
-        <span className="text-xl font-normal tracking-[0.12em] sm:text-2xl lg:text-[25px]">
+        <span className="text-xl font-normal tracking-[0.12em] sm:text-2xl xl:text-[26px]">
           ARS
         </span>
-        <span className="mt-1 text-[8px] font-normal tracking-[0.24em] text-white/90 sm:text-[9px] sm:tracking-[0.28em] lg:text-[9.5px]">
+        <span className="mt-1 text-[8px] font-normal tracking-[0.2em] text-white/90 sm:text-[9px] sm:tracking-[0.24em] xl:text-[9.5px]">
           IMPERIAL LANDMARK
         </span>
       </span>
@@ -114,6 +114,7 @@ export function SiteHeader() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setVenturesOpen(false)
+        setOpen(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -125,20 +126,20 @@ export function SiteHeader() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/95 backdrop-blur-md shadow-sm transition-all">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-2 sm:px-6 sm:py-2.5 md:px-8 lg:px-8 xl:px-12">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/95 shadow-sm backdrop-blur-md transition-all">
+      <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 sm:py-3 md:px-8 xl:gap-6 xl:px-10 2xl:px-12">
         <Logo />
 
-        {/* Desktop Primary Navigation */}
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1.5 lg:gap-2 xl:gap-4 2xl:gap-6">
+        {/* Desktop Primary Navigation (1280px+ so 8 links never squeeze or wrap) */}
+        <nav aria-label="Primary" className="hidden min-w-0 xl:block">
+          <ul className="flex items-center gap-5 2xl:gap-7">
             {links.map((link) => {
               if (link.dropdown) {
                 return (
                   <li
                     key={link.label}
                     ref={dropdownRef}
-                    className="relative"
+                    className="relative shrink-0"
                     onMouseEnter={() => setVenturesOpen(true)}
                     onMouseLeave={() => setVenturesOpen(false)}
                   >
@@ -148,14 +149,14 @@ export function SiteHeader() {
                       aria-expanded={venturesOpen}
                       aria-haspopup="true"
                       className={cn(
-                        'group relative flex cursor-pointer items-center gap-1 px-2 py-1.5 text-[11px] font-normal uppercase tracking-wider text-white/90 transition-colors hover:text-white lg:text-[11.5px] xl:px-2.5 xl:text-[12.5px] 2xl:text-[13px] 2xl:tracking-[0.1em]',
-                        (link.active || venturesOpen) && 'text-white font-medium',
+                        'group relative flex cursor-pointer items-center gap-1 whitespace-nowrap py-2 font-alt text-[13px] font-medium uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-white 2xl:tracking-[0.1em]',
+                        (link.active || venturesOpen) && 'text-white',
                       )}
                     >
                       <span>{link.label}</span>
                       <ChevronDown
                         className={cn(
-                          'h-3.5 w-3.5 transition-transform duration-200 text-white/70 group-hover:text-white',
+                          'h-3.5 w-3.5 shrink-0 text-white/70 transition-transform duration-200 group-hover:text-white',
                           venturesOpen && 'rotate-180 text-brand-green',
                         )}
                         aria-hidden="true"
@@ -163,7 +164,7 @@ export function SiteHeader() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'absolute -bottom-0.5 left-2 right-2 h-0.5 bg-brand-green transition-transform',
+                          'absolute bottom-0 left-0 right-0 h-0.5 bg-brand-green transition-transform',
                           link.active || venturesOpen
                             ? 'scale-x-100'
                             : 'scale-x-0 group-hover:scale-x-100',
@@ -179,7 +180,7 @@ export function SiteHeader() {
                           : 'pointer-events-none invisible -translate-y-1 opacity-0',
                       )}
                     >
-                      <div className="w-72 overflow-hidden rounded-2xl border border-white/15 bg-[#081733]/98 p-2 shadow-2xl backdrop-blur-xl">
+                      <div className="w-72 overflow-hidden rounded-2xl border border-white/15 bg-[#081733] p-2 shadow-2xl backdrop-blur-xl">
                         <div className="space-y-1">
                           {ventureItems.map((item) => (
                             <Link
@@ -220,20 +221,20 @@ export function SiteHeader() {
               }
 
               return (
-                <li key={link.label}>
+                <li key={link.label} className="shrink-0">
                   <Link
                     href={link.href}
                     aria-current={link.active ? 'page' : undefined}
                     className={cn(
-                      'group relative flex items-center gap-1 px-2 py-1.5 text-[11px] font-normal uppercase tracking-wider text-white/90 transition-colors hover:text-white lg:text-[11.5px] xl:px-2.5 xl:text-[12.5px] 2xl:text-[13px] 2xl:tracking-[0.1em]',
-                      link.active && 'text-white font-medium',
+                      'group relative flex items-center whitespace-nowrap py-2 font-alt text-[13px] font-medium uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-white 2xl:tracking-[0.1em]',
+                      link.active && 'text-white',
                     )}
                   >
                     <span>{link.label}</span>
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'absolute -bottom-0.5 left-2 right-2 h-0.5 bg-brand-green transition-transform',
+                        'absolute bottom-0 left-0 right-0 h-0.5 bg-brand-green transition-transform',
                         link.active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
                       )}
                     />
@@ -244,14 +245,14 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        {/* Right Action: Call Us Button (Tablets & Desktop) */}
-        <div className="hidden items-center gap-3 md:flex">
+        {/* Right Actions: Phone CTA + Mobile/Tablet Menu Toggle */}
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <a
             href="tel:6202122112"
-            className="group flex items-center gap-2.5 rounded-full border border-white/30 bg-white/5 py-1.5 pl-3.5 pr-1.5 text-white backdrop-blur-xs transition-all hover:border-brand-green hover:bg-white/10 lg:gap-3 lg:pl-4 xl:gap-3.5 xl:py-2 xl:pl-4.5 xl:pr-2"
+            className="group hidden shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/30 bg-white/5 py-1.5 pl-3.5 pr-1.5 text-white transition-all hover:border-brand-green hover:bg-white/10 md:flex xl:gap-3 xl:py-2 xl:pl-4 xl:pr-2"
           >
             <Phone
-              className="h-4 w-4 shrink-0 text-brand-green transition-transform group-hover:scale-110 lg:h-4.5 lg:w-4.5"
+              className="h-4 w-4 shrink-0 text-brand-green transition-transform group-hover:scale-110"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -259,11 +260,11 @@ export function SiteHeader() {
               <span className="text-[7.5px] uppercase tracking-[0.14em] text-white/70 xl:text-[8px]">
                 Call us
               </span>
-              <span className="text-xs font-semibold tracking-wider text-white sm:text-[13px] xl:text-sm">
+              <span className="text-[13px] font-semibold tracking-wider text-white xl:text-sm">
                 6202122112
               </span>
             </span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition-colors group-hover:bg-brand-green group-hover:text-navy xl:h-8 xl:w-8">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors group-hover:bg-brand-green group-hover:text-navy xl:h-8 xl:w-8">
               <ArrowRight
                 className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 xl:h-4 xl:w-4"
                 strokeWidth={1.75}
@@ -271,14 +272,11 @@ export function SiteHeader() {
               />
             </span>
           </a>
-        </div>
 
-        {/* Mobile Action Controls (< lg screens) */}
-        <div className="flex items-center gap-2 lg:hidden">
           <a
             href="tel:6202122112"
             aria-label="Call 6202122112"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/5 text-brand-green transition-colors hover:bg-white/15 md:hidden"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/5 text-brand-green transition-colors hover:bg-white/15 md:hidden"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -286,7 +284,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition-colors hover:bg-white/10"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-white transition-colors hover:bg-white/10 xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label="Toggle navigation menu"
@@ -296,14 +294,14 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Responsive Drawer Navigation (< 1280px) */}
       {open && (
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="max-h-[calc(100vh-4.5rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#071326] px-5 py-4 shadow-2xl lg:hidden"
+          className="max-h-[calc(100vh-4.5rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#071326] px-5 py-4 shadow-2xl xl:hidden"
         >
-          <ul className="flex flex-col divide-y divide-white/5">
+          <ul className="mx-auto flex max-w-[1380px] flex-col divide-y divide-white/5 sm:px-1">
             {links.map((link) => {
               if (link.dropdown) {
                 return (
@@ -311,13 +309,13 @@ export function SiteHeader() {
                     <button
                       type="button"
                       onClick={() => setMobileVenturesOpen((v) => !v)}
-                      className="flex w-full items-center justify-between py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
+                      className="flex w-full cursor-pointer items-center justify-between py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
                       aria-expanded={mobileVenturesOpen}
                     >
                       <span className={cn(link.active && 'text-brand-green')}>{link.label}</span>
                       <ChevronDown
                         className={cn(
-                          'h-4 w-4 transition-transform duration-200 text-white/60',
+                          'h-4 w-4 text-white/60 transition-transform duration-200',
                           mobileVenturesOpen && 'rotate-180 text-brand-green',
                         )}
                         aria-hidden="true"
@@ -361,7 +359,7 @@ export function SiteHeader() {
                     aria-current={link.active ? 'page' : undefined}
                     className={cn(
                       'flex items-center justify-between py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:text-white',
-                      link.active ? 'text-brand-green font-bold' : 'text-white/90',
+                      link.active ? 'font-bold text-brand-green' : 'text-white/90',
                     )}
                   >
                     <span>{link.label}</span>
@@ -375,7 +373,7 @@ export function SiteHeader() {
           </ul>
 
           {/* Prominent Mobile Call Button */}
-          <div className="mt-4 border-t border-white/10 pt-4">
+          <div className="mx-auto mt-4 max-w-[1380px] border-t border-white/10 pt-4 sm:px-1 md:hidden">
             <a
               href="tel:6202122112"
               className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brand-green py-3 text-xs font-bold uppercase tracking-wider text-navy shadow-md transition-all hover:bg-[#25b550]"
